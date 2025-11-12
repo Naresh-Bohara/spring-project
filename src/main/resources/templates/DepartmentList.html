@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Department List</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e0f7f5, #c0f0ec);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    max-width: 1000px;
+    margin: 60px auto;
+  }
+
+  .card-header {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    font-weight: 600;
+    font-size: 1.4rem;
+    background-color: #008080; /* Teal */
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  .card-footer {
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    background-color: #e0f7f5; 
+    color: #008080;
+    font-weight: 500;
+  }
+
+  table {
+    border-radius: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  th {
+    background-color: #008080; /* Teal */
+    color: white;
+    text-align: center;
+  }
+
+  td {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .btn-action {
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+  }
+
+  .btn-action i {
+    margin-right: 5px;
+  }
+
+  .btn-success:hover {
+    background-color: #006666;
+  }
+
+  .btn-danger:hover {
+    background-color: #cc0000;
+  }
+
+</style>
+</head>
+<body>
+<th:block th:insert="Header.html"></th:block>
+
+<div class="container-fluid">
+  <div class="card">
+    <div class="card-header text-center text-white" style="background-color: #008080; "> 
+      <h4 >Department Lists</h4>
+    </div>
+    <div class="card-body p-4">
+      <table class="table table-hover">
+      <div class="p-1">
+      	<a href="/dept/excel"><input type="submit" value="Excel" class="btn btn-success" /></a>
+        <a href="/dept/pdf"><input type="submit" value="Pdf" class="btn btn-info" /></a>
+      </div>
+        <thead>
+          <tr>
+            <th>Department Name</th>
+            <th>Department Head</th>
+            <th>Department Phone</th>
+            <th>Action</th>
+          </tr> 
+        </thead>
+        <tbody>
+          <tr th:each="d : ${dList}">
+            <td>[[${d.deptName}]]</td>
+            <td>[[${d.deptHead}]]</td>
+            <td>[[${d.deptPhone}]]</td>
+            <td>
+              <a th:href="@{/dept/edit(id=${d.deptId})}" class="btn btn-success btn-action me-2">
+                <i class="fa-solid fa-pen-to-square"></i>Edit
+              </a>
+              <a th:href="@{/dept/delete(id=${d.deptId})}" class="btn btn-danger btn-action">
+                <i class="fa-solid fa-trash"></i>Delete
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-center">
+      &copy; 2025 | Department Management
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

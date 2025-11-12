@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 6rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      background: #0ea5e9;
+      box-shadow: 0 0 15px #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 4rem;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="emoji">💼</div>
+    <h1>404</h1>
+    <h2>Page Not Found</h2>
+    <p>Oops! The page you’re looking for doesn’t exist.<br />Return to the dashboard to continue.</p>
+    <a href="/">Back to Home</a>
+     <a class="btn btn-ghost" href="javascript:history.back()" title="Go back">↩️ Back</a>
+  </div>
+</body>
+</html>

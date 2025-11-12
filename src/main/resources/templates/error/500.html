@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>500 - Internal Server Error</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 6rem;
+      font-weight: 700;
+      color: #f87171;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    a, button {
+      text-decoration: none;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    a:hover, button:hover {
+      background: #0ea5e9;
+      box-shadow: 0 0 15px #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 4rem;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="emoji">⚙️</div>
+    <h1>500</h1>
+    <h2>Internal Server Error</h2>
+    <p>Something went wrong on our side.<br />Please try again later or return to the previous page.</p>
+
+    <div class="btn-container">
+      <button onclick="history.back()">⬅ Back</button>
+      <a href="/">🏠 Home</a>
+    </div>
+  </div>
+</body>
+</html>
